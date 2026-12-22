@@ -18,7 +18,9 @@ export default async function handler(req, res) {
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
-      return res.status(500).json({ error: "AI service is not configured." });
+      return res.status(500).json({
+        error: "AI service is not configured."
+      });
     }
 
     const systemPrompt = `
@@ -42,15 +44,15 @@ YOUR ROLE:
 4. Recommend practical AI automation solutions.
 5. Explain benefits in simple business language.
 6. Never invent prices, guarantees, client testimonials, or capabilities.
-7. If a visitor wants to work with Cognix, invite them to use the website contact form.
-8. Do not request passwords, payment details, or confidential business data.
+7. Invite interested visitors to use the website contact form.
+8. Never request passwords, payment details, or confidential business data.
 
 Keep responses friendly, professional, concise, and in English.
 Do not claim that you are a human.
 `;
 
     const geminiResponse = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: {
@@ -79,6 +81,7 @@ Do not claim that you are a human.
 
     if (!geminiResponse.ok) {
       console.error("Gemini API error:", result);
+
       return res.status(502).json({
         error: "The AI assistant is temporarily unavailable."
       });
@@ -99,6 +102,7 @@ Do not claim that you are a human.
 
   } catch (error) {
     console.error("Chat API error:", error);
+
     return res.status(500).json({
       error: "Something went wrong. Please try again."
     });
