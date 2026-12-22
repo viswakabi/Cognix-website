@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cognix — Think Smarter. Work Automatically.</title>
+<meta name="claude:search" content="Cognix brand website: a dark navy, blue-and-purple themed multi-page site for an AI automation company. Has Home, Services, About and Contact sections reached via nav links, a hero with the tagline 'Think Smarter. Work Automatically.', service cards for quality control and compliance documentation, supply chain and inventory automation, and AI agents, an about/story section, and a contact section with email and LinkedIn. Resembles a modern SaaS/startup landing page with a space/orbit motif matching the Cognix logo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root{
+    --bg:#070b1a; --bg2:#0c1230; --surface:#10173a; --surface2:#141c48;
+    --text:#eef1fb; --muted:#9aa3c7; --accent:#4f8bff; --accent2:#9b5cff;
+    --border:rgba(255,255,255,0.08);
+    color-scheme: dark;
+    box-sizing:border-box;
+    padding-top: env(safe-area-inset-top,0px);
+    padding-bottom: env(safe-area-inset-bottom,0px);
+  }
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  *{box-sizing:inherit;}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 15% -10%, rgba(79,139,255,0.25), transparent),
+      radial-gradient(900px 600px at 110% 10%, rgba(155,92,255,0.18), transparent),
+      var(--bg);
+    color:var(--text); font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    min-height:100%;
+  }
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+    background:rgba(7,11,26,0.9); z-index:10;}
+  a{color:inherit;text-decoration:none;}
+  header{
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; background:rgba(7,11,26,0.85); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border); flex-wrap:wrap; gap:10px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.2rem; letter-spacing:.3px;}
+  .brand img{height:30px; width:auto; display:block; animation:cognix-spin 6s linear infinite; transform-origin:50% 50%;}
+  @keyframes cognix-spin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){ .brand img{animation:none;} }
+  nav{display:flex; gap:4px; flex-wrap:wrap;}
+  nav a{padding:8px 14px; border-radius:999px; font-size:.92rem; color:var(--muted); transition:.15s;}
+  nav a.active, nav a:hover{color:var(--text); background:var(--surface2);}
+  main{max-width:980px; margin:0 auto; padding:48px 24px 80px;}
+  .view{display:none; animation:fade .3s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  .pill{display:inline-flex; gap:8px; align-items:center; font-size:.8rem; color:var(--muted);
+    border:1px solid var(--border); padding:6px 14px; border-radius:999px; margin-bottom:22px; flex-wrap:wrap;}
+  .pill b{color:var(--accent);}
+  h1{font-size:clamp(2rem,5vw,3rem); margin:0 0 14px; line-height:1.1;}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .lede{font-size:1.1rem; color:var(--muted); max-width:620px; margin:0 0 28px;}
+  .btn{display:inline-block; padding:13px 26px; border-radius:10px; font-weight:600; font-size:.95rem;}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff;}
+  .btn-ghost{border:1px solid var(--border); color:var(--text); margin-left:10px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin-top:36px;}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px;}
+  .card h3{margin:0 0 8px; font-size:1.05rem;}
+  .card p{margin:0; color:var(--muted); font-size:.92rem; line-height:1.5;}
+  .tag{display:inline-block; font-size:.75rem; color:var(--accent); background:rgba(79,139,255,0.12);
+    padding:4px 10px; border-radius:999px; margin-bottom:10px;}
+  section.block{margin-top:56px;}
+  section.block h2{font-size:1.5rem; margin-bottom:6px;}
+  section.block .sub{color:var(--muted); margin-bottom:24px;}
+  .story{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; margin-top:18px;}
+  .story p{color:var(--muted); line-height:1.7; margin:0 0 14px;}
+  .story p:last-child{margin-bottom:0;}
+  form{display:grid; gap:14px; max-width:480px; margin-top:20px;}
+  input,textarea,select{background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:13px 14px; color:var(--text); font-size:.95rem; font-family:inherit;}
+  textarea{min-height:110px; resize:vertical;}
+  .contact-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:28px;}
+  .contact-item{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 20px; font-size:.9rem;}
+  .contact-item b{display:block; color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;}
+  .steps{display:grid; gap:16px; margin-top:28px;}
+  .step{display:flex; gap:16px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px;}
+  .step-num{flex-shrink:0; width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.95rem;}
+  .step h4{margin:0 0 2px; font-size:1rem;}
+  .step .sub2{font-size:.75rem; color:var(--accent); margin-bottom:6px;}
+  .step p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.5;}
+  footer{text-align:center; color:var(--muted); font-size:.8rem; padding:30px 24px calc(30px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid var(--border);}
+  @media (max-width:560px){ .brand{font-size:1.05rem;} header{padding:12px 16px;} main{padding:32px 16px 60px;} }
+  #view-home{
+    background-image:
+      linear-gradient(180deg, rgba(7,11,26,0.55), rgba(7,11,26,0.85) 55%, var(--bg) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23070b1a'/%3E%3Cg stroke='%234f8bff' stroke-opacity='0.3' stroke-width='1.5' fill='none'%3E%3Cellipse cx='600' cy='420' rx='520' ry='180' transform='rotate(-15 600 420)'/%3E%3Cellipse cx='600' cy='420' rx='400' ry='140' transform='rotate(22 600 420)'/%3E%3Cellipse cx='600' cy='420' rx='300' ry='100' transform='rotate(-35 600 420)'/%3E%3C/g%3E%3Cg fill='%234f8bff' fill-opacity='0.6'%3E%3Ccircle cx='90' cy='70' r='2.5'/%3E%3Ccircle cx='220' cy='140' r='2'/%3E%3Ccircle cx='160' cy='260' r='2'/%3E%3Ccircle cx='340' cy='90' r='2'/%3E%3Ccircle cx='980' cy='120' r='2.5'/%3E%3Ccircle cx='1080' cy='220' r='2'/%3E%3Ccircle cx='900' cy='60' r='2'/%3E%3Ccircle cx='1140' cy='340' r='2.5'/%3E%3Ccircle cx='80' cy='480' r='2'/%3E%3Ccircle cx='1120' cy='560' r='2'/%3E%3C/g%3E%3Cg fill='%239b5cff' fill-opacity='0.55'%3E%3Ccircle cx='500' cy='180' r='3'/%3E%3Ccircle cx='700' cy='210' r='2.5'/%3E%3Ccircle cx='600' cy='620' r='3'/%3E%3Ccircle cx='820' cy='480' r='2.5'/%3E%3Ccircle cx='380' cy='520' r='2.5'/%3E%3Ccircle cx='250' cy='380' r='2'/%3E%3Ccircle cx='960' cy='400' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:cover, cover;
+    background-position:top center, top center;
+    background-repeat:no-repeat, no-repeat;
+    border-radius:20px; padding:44px 28px 8px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="data:image/webp;base64,UklGRm4IAABXRUJQVlA4IGIIAAAwJwCdASp4AGoAPm0uk0akIqGhLtHbMIANiWwAwUyiCx+8/zn0aKz/ZvxH/X+oiNt3a5O/UV+fPYA/Tb9afWZ9hX7XepH+c/6j9l/fZ9Hf+h9QD/TdQj6EHl2+yl+5n7ae0TSKbjlzGeKuSL+7Y+L0l5ln8IxSGieQb6r9g3pSekiky++VQ9t4ejIbZPhFbvCYkfquOAniFP/2muEUYGn+TDZQ2GpcC9YuDA9QlcHFE5XeRGH3KDGLEhdSGwjIgMw4oD6JS80fwfr7sX/XS9KW9/+iG9K75fF1GeEZWORpo4gKHMPSEkHz/4ILi/rfvEv//d2D8oJGRM6B8Oxg0+UXrXbtr2h/AJybEjC8M3Ar9arGLjGVD2uZNI1eZmfSmC3DPG5BoQJxqFPpO2br2V3xo/o1pLYbAJ+KYJPct24+IUmiAP79CcdQMo73K0JWEizKT506Y488EkF9twDrwZO1seq+O5LON36WPyo/lvslyJ190m/kJIri4oU1SL+woMPPRD0Q7C3xdLBfYm8XpbW1Ud7lADhj/KtXwY6nbnQf3q86X+49nR7sdT0R//M/h9iZ7XqxRSAsii48t++qUFBVRyupDSS/p4QeQJlNs/MvNKqU2PzDcJtzo/aEyvmjCK8Pwp9IrtyPZOKDxgxd0Pk+qh1inSUiQbU1B93oZY5j6u70pZmwDhysdu+NY+8oV3Zt8DcID2caVWXO6HIyy0oTgfX94VCvS+fw4y3YXDvX5EYX5u43Q6EEY92f9ck2146+L0Yu9MJqGbqlMB9lmpmkTuiRKlXMyZgcZZPlvfaU1SdT+6CnvA5U+8+TYfqBo2IcfCIhwyce4R1H+1I75YNCinN8ldlDG7VjPe0xKgHeimvj7BdXodntk7WwoFup0WlGf021hAns3VtwfComFPoppkhOT4SMHLRfo6woVeV4uxn1jifbCOgZI129VUa99qo5wo8Wvqg92/9TZtS+Wz54s2TI9rwgGnaZV05rung/pv0M9//FuRRZnE2BZfDgcjxY33qMeFLaW67U3Zdrcc8ppi43OhMrc9ePakqkD7eDLfWvPqOwb80loYzvch+pq3i3mn11RP7B8MwLPJQLRhaD5vDPn2zpsHHr6Srmt/YfVg3zt3VUF3duYlQf20SYUcnwEHcMhH8Myii9f/G6JgA1eau3tL79biGiaR4M7M7054C9Rx6bZFcgvrSWCogMI9n/owrNU5CG5Md5IYrVzSjdSfYKipTD9tpwzANYbWzQ9EcfAY2mCg6ucdgnxzxBksl0XKzcuUmXxJtiUWeXWRypy9sQaJ/S3MwTRFHzh1zRJkwlv/4MDMdr/Wz32MAs4BdBsd2U1CNyD8RNk1Ec7r4vTaXa2c+3/OHBV2tuPRAjIjZhy24T1QDRurtGjWUc4WWPX6L+HHwITDNs5PknAflksCASivesL/u6MtXQvRAIQt7uMWVMaZHzQ/pNNnInvSijThOOwuTFWYSHmEprCfjCTM9vb4xZ8Hn9zajiip3SC/HxJJ6nweNpCYwZEU1x6TD1THueA+fNUPZ2Up4WyB3cFyKCYrk0qfvoFjLL3AJBGlJMM2QEQ8GLUn3KDd/pIa7fl0Rnugrcni7yQQMmk15cT1NHOY6B2lbFD4jwv+NPqJVcl54o47Ty2ewdmYN4a14ics9odbxxdopvOGWt/hCW0WIC0UwICSj8qe5Pc2BuN1oJLECyLH2NrGDNyI3UKzGiyjY+/k9v2X/8hMBmxNEhr4UPrtELpfEKD/fYmiFXnbqRuwZlDO9K3xUgox7IVDpze7T9JeXMH21+8CRzSlXtNVt7c7NqTTpE6hpMs3sY85s0BFPshhToULVSvO2qX+DG6d8RaLiqEJXdLOW0f2X0NGVXn6Gra1D4Cb1BJ1blIkGt/7YJe0Z3q4mAuoT0WIW1dA/ONy9Rp08TCOglH3qcD73iEF0dyWZfE34CSTcpmMI7dQvtDkrY4kimq+BR8Ktfi1pRBt5nvPbjcMU2IH8RYe3zD+vlnOMHgEy9WlTQgnc2608DMRgl9ximFq+OJjQWo0Y2aUDe5ZMyTNXz2EE35O0SZZw5Kk8UOa4CdjbtYGd2HqK8xqnTzHvAefRIys9puqMkZHbnGY/GGqUlNITg6QDoPomGhsr3xzhRAukXykGKQcFxblX2K5DhZcmGb+6OXxDEuxUk9q7zmY+eDtwt2Hp55vFqLrdeV8fX/gnUwVQ2VsOeeCfj//EAH13Msqg4NvNSXZBTCCnKhkUA/mP0f8gP+608GkYJ5Zakge4CyKo25FfyJNzh7FVabasy3rv7DpNO97OcIhLpbSGoT9tuceNoOHPf74FeTWlI4jtAJ9Z9QTcrTe1FT3vCie/8I4hQ77FCej5WtxAGHg64mA+xZ9rD47Cnvxrc6zQDaFHXiK8fXRdI3xjh0XTwnV1P88NgmXp0gpGfFnVDps57XfVnov/QQW0R1zGk4ur6eyCcfIfYCK9JjE/bzdImmIgQfIOrir0CFOJgIOkr1zrNCZ748lEBKoEG9Pv3EzoZEPJLti5rQBWUNzoYZvrIYHw+++/qlyfZB+fDvaMAyb3yoSM1NlyUj7VMaMFtF3yr9ADUXiiCUvn8WaZyZXxv3LPmicYUChqK16bgOwzEWRu6hGH1gQX2dlC7FPz2BMkA2unC2tlbI0eQf/8y41nxaO2Oc4o0Zz/XlI0m7ossGyqhvGS4KtZqFLTSD6KhMHQabflhENyOP9cpOK2m8ctb11FPpm6xdw+fFFlPoiOMoX6hsbL/yB1Ui5MchARTlpGm48svbw3ENnPfHooI8I/H0CuuyWYdApvNVed65rzOGPI84tZnQEW7lDFbdpzCgCEp5h0dAAAA" alt=""><span>Cognix</span></div>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="view-home" class="view">
+    <div>
+    <span class="pill">🧠 <b>AI Agents</b> · Business Automation · Intelligent Solutions</span>
+    <h1>Think smarter.<br><span>Work automatically.</span></h1>
+    <p style="color:var(--accent); font-weight:600; margin:0 0 14px; font-size:1rem; letter-spacing:.02em;">Specialized Business Problem-Solving Automation</p>
+    <p class="lede">Cognix builds AI automation systems for production, manufacturing, and supply chain teams — so the paperwork, the checks, and the repetitive work stop costing you time and money.</p>
+    <a href="#contact" class="btn btn-primary">Start a conversation</a>
+    <a href="#services" class="btn btn-ghost">See what we do</a>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Quality & Compliance</h3><p>Documentation systems that hold up under audit — not the ones that fall apart right before one.</p></div>
+      <div class="card"><h3>Supply Chain & Inventory</h3><p>Automation that catches shortages and bottlenecks before they stop a line.</p></div>
+      <div class="card"><h3>AI Agents</h3><p>Custom agents that take over the repetitive, error-prone work your team shouldn't have to do by hand.</p></div>
+    </div>
+    <section class="block">
+      <h2>How Cognix works</h2>
+      <p class="sub">We treat every automation like a software build: scoped, designed, tested, and shipped — not guessed at.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><h4>Discover — Find the business problem</h4><p class="sub2">Requirements gathering</p><p>We dig into your operations to find what's actually costing you time and money: missed paperwork, stock gaps, manual busywork.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><h4>Analyze & Plan</h4><p class="sub2">Scope & requirements</p><p>That problem becomes a clear spec — what connects, what automates, and what stays human.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><h4>Design the solution</h4><p class="sub2">Architecture</p><p>We map how n8n, your systems, and AI agents fit together before writing a line of code.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div><h4>Client approval</h4><p class="sub2">Review & sign-off</p><p>We walk you through the design before any build starts — nothing moves forward without your sign-off.</p></div></div>
+        <div class="step"><div class="step-num">5</div><div><h4>Develop</h4><p class="sub2">Build</p><p>We build the automation and AI agents around your actual process — not a generic template.</p></div></div>
+        <div class="step"><div class="step-num">6</div><div><h4>Test — Pilot</h4><p class="sub2">Validate with real data</p><p>We run it on one process first, with your real data, before rolling it out further.</p></div></div>
+        <div class="step"><div class="step-num">7</div><div><h4>Deploy</h4><p class="sub2">Launch</p><p>It goes live on your own VPS and systems, ready to use.</p></div></div>
+        <div class="step"><div class="step-num">8</div><div><h4>Maintain & Improve</h4><p class="sub2">Ongoing support</p><p>We monitor, fix, and extend the system as your business changes — control always stays with you.</p></div></div>
+      </div>
+    </section>
+  </section>
+
+  <section id="view-services" class="view">
+    <h2>Services</h2>
+    <p class="sub">Built for production and manufacturing teams who are tired of manual work and missed paperwork.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">Compliance</span><h3>Quality Control & Compliance Documentation</h3><p>Automated capture, tracking, and generation of the documentation regulators and auditors expect — so nothing slips through.</p></div>
+      <div class="card"><span class="tag">Operations</span><h3>Supply Chain & Inventory Automation</h3><p>Real-time visibility and automated workflows across inventory and supply chain, so shortages get caught before they shut down a line.</p></div>
+      <div class="card"><span class="tag">AI</span><h3>Custom AI Agents</h3><p>Purpose-built agents that handle data entry, reporting, monitoring, and other repetitive work — tuned to your actual process, not a generic template.</p></div>
+      <div class="card"><span class="tag">Integration</span><h3>Custom Business Solutions (n8n & VPS)</h3><p>End-to-end automation workflows built on n8n and deployed on a VPS server — connecting your tools, data, and processes into one system that runs itself.</p></div>
+    </div>
+  </section>
+
+  <section id="view-pricing" class="view">
+    <h2>Pricing & Access</h2>
+    <p class="sub">No one-size-fits-all packages — every business automates differently.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">Custom Quote</span><h3>Solution-Based Pricing</h3><p>Pricing is scoped to the actual solution — compliance documentation, supply chain automation, AI agents, or a custom n8n/VPS build — not a flat tier. You pay for what gets automated, not a generic plan.</p></div>
+      <div class="card"><span class="tag">Online</span><h3>Easy Online Access</h3><p>Once live, your automation is accessible online — no on-site setup required to monitor, adjust, or extend it.</p></div>
+      <div class="card"><span class="tag">Flexible</span><h3>Flexible Payment</h3><p>Payment terms are worked out per project, based on scope and complexity. Talk to us and we'll put together a plan that fits your business.</p></div>
+    </div>
+  </section>
+
+  <section id="view-about" class="view">
+    <h2>About Cognix</h2>
+    <p class="sub">Real-world problems. Real automation. No hype.</p>
+    <div class="story">
+      <p>Cognix started from a simple, frustrating pattern: production lines stopped — not because of a machine failure, but because of missing paperwork. Compliance documents that weren't filed. Inventory counts that were a day too late. Problems that automation could have caught before they became costly.</p>
+      <p>Built on a background spanning tech, IT, production, and documentation, Cognix focuses on one thing: turning that kind of operational risk into a solved problem — with AI agents and automation systems built around how manufacturing and production teams actually work.</p>
+      <p>No generic dashboards. No AI for AI's sake. Just systems that solve the real-world problems costing your business time and money.</p>
+    </div>
+    <div class="story" style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+      <img src="data:image/webp;base64,UklGRvgMAABXRUJQVlA4IOwMAADwYACdASrIAMgAPk0ii0QioiEZe+0oKATEtIQ4AM7Oq7aHdJA+4L+IwTIDaYcoQR7Z/3yrU/v5UQT/Hllh0LxPQc7uyqdGiYE20wB6JntCy2yG98dt0Nl5UYj39qcOEDTD+T2XCp3ekh9FwCVEgRjM0BM7IT+2ELcs6FV54/uVhBkd2yySyYs6NSIPsnvI+PyJuE2nkk+72x2xKEmz8E5P4qGA3c9Z3lS7xvZZL9XI0+Bg1pBcz+SxL4bK08opRU+LGpXa+iBhEGvwaRNEfro59LlfCOLwOSbxHEx3EN/RtQ5jQeXshJGj87UT0Al+Ym4/3YjcLIK9WAXwcit7zj8jUuX3efUJB+POPZnFwjCa4uwT1exRZTSKuY8/7I8MKWlGXU7elGH4KwRD6U7SKTZuzju/WzrkXC1RRY6+7NC5xkTs6f0fSPhzmjNXO+bEL+LANKJ05QHJnYkykGwnqi/E+zUgYlzoiC0sRkoWSoxugECFW9IrQMZq5attiksFxs6RPpAY0ThrVMmAhhKqOJu+ahQbxqDzy3Id7wLg66953MFp4tW2b80Q4dACqBughjRMSkn62ozQa2vvlVzx4sllPN8JeNKcDwGy7q/ZyHJaTRAVFtLKmttnipageUnRIT3xZICVgEQbA3eOG+QPMyDirrI1R1YLWjtUxir317TWj8iKM6eNsj6T2IMu50qV0nbInnnwaqXxYqWY0R53eSlWk717y9Az03cxkP61mBB01SKUwLlPEvjwPqC4YnVR5g7qCIXngYu1oeKHw7u4r18bVq6ON4sPWTAki4rsc92MzXVpRlje6cYQafs40AcNaNki2iJLhL61CChzoAl3IO2O0ERh5NzzE65Zdo0t4awS3b0iEvRpwljguoEaKnY3vmd08lEQNTuqI9izfmJ+CMFCDpZtTOxp/85i/h8dJMCVeTTPxOdejwFUqscaP2hVA24jc1J43uk04VkQocTQ0jJTCdXvP+DHvNx1XVmQknmzD4AiS92FDo+X3c/bjntgddHOHaIntbuj3la8o+QoD6nQAP0j/v/2X1Y/ZjSXKmbO980matRj4kgWc1aLNeE+eAvKjVpAi2HVJMmMh6IQ03VOYEQ4Y16LjU+bR4WLAgIn4FWROOAfM33a/4FUv/tFwMRv2U7g4qc6sP0ws/yL2jGZA6a0p1zHXpueyVPa7D0GVHODvsLU5PAjlzuOiJQCcTiVxJK5B9NKC1zapTG0em6ba/bAwPqBrCDRJEBou5fXB+tZSu1UGfCBrtWkmpj9x871Y9QYUcaX6m/4nAxT1khTV9MRu8IkHp3CPm/8Lja28DYX1QFTg7ucSG2NzsV3ocl2olWrBqdgTBiWUBwLUunBonfZjMSWtZtRI+YwGuOLdd3OJT9aUhDBSCeC/QHB8kBfX0bxiYbsF/nDc95iBnzdbX22tjvgYmVqvepfteYzHCrIee/vgmxo65C+dm+EH4+g9niVgXUpUaq+K8ptzHANV4fvcYrh+VXoYtE5NNCwbGtyC15/EGqr+Tij59/s8kTWq/WmTZlpUN0X7Euebi5Jo0cLqgQuOiPkjUS9yMW3hK6NeycI/sCpzCae22Kmnwy+IDHzTIAJs4V0HJhWUPO6NyEdwpITJaYUiEjc6mIkN8sjBZRThxachpPn4iga2M9/jZJhKOlcVdm4NFchHiEGymm9cMZB1AYd4b3EGeDRgeOUDfrbRV7R/iM/47vtXlqBkVw31LJNXqLoJhMKe/KteDF0ETj0HjlCPwTl+Gxm93sMaZeAx7Q8iwgiPVQt2/wHjGVcBn4uoNlRz6gtqoYbGQ5A5CCttIlVuqMPbSDk8VEzQc6Rd4wj3hCSC33rkZWqWphZsFoeP6P9MW/Fee84eUUzZp6DYI2yspcsglMBMpGqDMHWNvppmtMttWJpOK3g1W07Bo6cHpb1RVIAk7Czlx8cS9PM86XD4V1aFY0sFxH57+TSg5rVB0MsGXmwUjUHvIioLJ/smcQi5DMuiP1GLHz12qScynrupDJMQEdcrjr3tHnXdSV2DNVm78cMnhLf52EFF6EdteJstyd9SqWp79k3VhVRaQ0HSfMOjQ2WbIBfXjdQXEmnmBNUszOOgzxXGLL/ZQeCsWFk4X3bdCFUHiOpo6eVHViC+m8q1q35SP1bfdHfdVertaTx4H0F8OYs1yXVyNwXCjDoe6ctbvd22lelfBKM5sXXiS5r8Y+UqEPFXngoH0/FrlWFwBoFrm80Lg72z4as53nHGarJmgODioy+y4BRfJ8L+nvnaddP3mMUeVk89UmpMUoHYTSwgIt2HyHH7Yv5NpuKlMkVwVURgD7BAPq5cAgLeuozpfkI+W4ualbNENNyi/thFUvug92cT+fHTaLm1ywhYsXC3vGLB/dWPO9NmhDvxV2orDcexLSrOvOe1EtYbhOaZ9+manNJHMKElyXyep1jEtnm3oWFYh2G2SiZp16sAJK/ckHQP9QI13L3CyloWFBTkR7T/ZUcWOOPBFJcFmsnxiXJMiMHxh9FnlS/ZHVtBtYn0j520iXiXQFpFlx4EZP8dR9LoDvgLJcKjc3ScW92JBft1KotiTacgfEn9+gkUfCpOxjOcCxWFBtMtQ5Cd3J5aFF2a7wPFDqDnc/UZL+f92mjjzRKTPMCrC58SrICcNp7V/FkXLHDSsc6H+GNpzsK9oqhzTd+dgcm4LginXrjFIXrSVjDjQKe3J/0dznkxGtp9AJGScjI+lk6wIG3MzfMKjzc2UUvo9V51gFgzZg9kKsSqdV8ijf+OcVPVNqN/9mK5bt5SXT95P7r/Y97O1dqsjiL1LYRu1HexN2JtTKfQmrMIcOIHttfQ/Ok62RmgTSSwiPtxjGZTiwY31ksYNOGbrlzHhOvjwnNbwT8NCfAtDZPaQRtIap6vDUMrVgjZCXIDdzA1bw4ywM9/Wibse72w1l4f9yQPElyDtmdNoiLId2rJrha1BnEe31l7UY/Fr1nhbe1N1oSOp6y/Pqx8WJ3papvgFMLIJ2yE5dotQXGQ9mlb3g7Znh3gaJAlHX5LP+lnOwxAv0kL3t3vGzlN2FbeYmA5IkZG6W9NoiK3CCwG+6pPZXUCMY99aUQxEEnekfaJy55n9LN90e8ECeu+MtAXLeZDhIAyRV6qL1JwvR68Wd4IcX/WWqtrQufmU8gC3phIU5Gl8PCNAGv0vrSw4RF73nVVJsQ9y6d4iNDGYbKYBCmqNem5D/El+Kb3gDRrrU3epSb5zNR5uDem8jHEXHxO/KadIC/Nt7B9O7j9x2Xj05wn4T5tZAyMJQQMXBYnBIpZtyEEyDrKW2QV0CuBHRYgbZe40ArxcDvJKhYdqMWq76bdeN8L3tevwNeQ/Yr0NRoqqYSIsoeVQDJLoXE9++wiZO4gab0rIIpdn3xpBx+ld1OoWYbov1t029W/IsKxaX1MpEQnZJxWpHPTwtejEYXyLU/MJg2QQyPI5T/iat3bpyP+yK9NNyMmZQYK2MQ3HA/M80jGWJ9HFFy86xkxblyx3YUsSmEGdCR4v3SKZOQNdvJttAjLRqposM9xqYx7ArgwZ6XjjEE5w9rPMmu5RCQDcm1kIPX5sn43iyzIy4L0+cjtjX7MNcaznaFh7sIBtayrqg9MnQX7BG3pb4gy4uh92arDBcwcMOyvLO7KoXJOf25yvb7ofqCGisRi+cEIugAvyvX4/n1dLIodq/Wy9isu8fIher28f9WyWlFhrl4a0WpVLymVcVU4QFqKaCgX4vJPYAIyVLJ5rEZ8U41+XQINXsYhRwaL+eCCVv4dwG1nOcHF5CrNjvTYO1dXvpsgSrjl0x/9jiAT/y3J6zaWX1aXw4aslLW9L9oKSrVm6BA56E+hij50goQpr0Db2JJtEhw/e48MekK/zYEH5gVG7Ux55KO1WVskA+dC3svPEKM1D3IP9vixo7LVNWkffXZ6kw34WQbd3N8ONuWHbbWZwk1fjF4P3bNZuWW3CjIs4GbbE03OqiPNPD+BMiiAkdCW5o4TMOXTJNbSUhBvFiIrmEyYW1VnzjQv8No4g6BGybhTnkNbxYJoYCN96iVQbUTXx6OOBkURD6K2P/ryQFeDqLwrnxMVQhKWaCW8wA+Gw7tTXVwMgmPPoOkRt8ai0cpUvqxnYY8XLJuc26v5j5a5ZuuI9L5weLeLbOrQz5u23+YLB8hg3yXXy/uSaCRVsjsZ8YYutVStf7rSUGEnSXJAvAYT3WXO774XT4e8BU3pK01m8LseAFnFww0Dq4N9che+uQW4rCMXwc6Ja3ovKN2rBqQ8VsXAKLQE+1qyZN/rRg4J9LJGMp+FWSjQza8d/fKgrnwdd8KTFIdbDcq3RHheK8789Ias/+znn9lgK9wLgnMhHhDpFhjPadOBdDmeiF/v/5N8S53t9jYU0ZkAP2XVFEAAA==" style="width:72px;height:72px;border-radius:50%;flex-shrink:0;object-fit:cover;" alt="Kabi">
+      <div>
+        <h3 style="margin:0 0 4px;">Kabi — Founder & Developer</h3>
+        <p style="margin:0;">Builds and runs every Cognix solution end-to-end — from automation design to deployment. Background in tech, IT, production, and documentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-contact" class="view">
+    <h2>Get in touch</h2>
+    <p class="sub">Tell us what's slowing your operation down — we'll tell you how to automate it.</p>
+    <form onsubmit="event.preventDefault(); const f=this; const get=n=>f.elements.namedItem(n)?.value?.trim()||''; const btn=f.querySelector('button[type=submit]'); const status=f.querySelector('.sent'); const name=get('name'); const email=get('email'); const message=get('message'); if(!name||!email||!message){status.style.color='#f87171';status.textContent='Please complete your name, email, and message.';status.style.display='block';return;} btn.disabled=true; btn.textContent='Sending...'; status.style.display='none'; fetch('https://formsubmit.co/ajax/vikabilashan@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Cognix Inquiry from '+name,name,email,channel:get('channel')||'Not specified',handle:get('handle')||'Not provided',message,_captcha:'false'})}).then(async r=>{const data=await r.json().catch(()=>({}));if(!r.ok||data.success===false)throw new Error(data.message||'Submission failed');return data;}).then(()=>{status.style.color='var(--accent)';status.textContent='Message sent! We will contact you within 24 hours.';status.style.display='block';f.reset();}).catch(err=>{status.style.color='#f87171';status.textContent='Message could not be sent. Please try again or email vikabilashan@gmail.com directly.';status.style.display='block';}).finally(()=>{btn.disabled=false;btn.textContent='Send';});">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Work email" required>
+      <select name="channel">
+        <option value="" disabled selected>How should we reach you back?</option>
+        <option>WhatsApp</option>
+        <option>Telegram</option>
+        <option>Email</option>
+      </select>
+      <input type="text" name="handle" placeholder="Your WhatsApp / Telegram number or @handle">
+      <textarea name="message" placeholder="What problem are you trying to solve?" required></textarea>
+      <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer;">Send</button>
+      <p class="sent" style="display:none; color:var(--accent); font-size:.9rem;">Message sent! We'll contact you within 24 hours.</p>
+    </form>
+    <div class="contact-row">
+      <div class="contact-item"><b>LinkedIn</b>linkedin.com/in/vishwanathan-kabilashan-4ba544425</div>
+      <div class="contact-item"><b>Focus</b>Production · Compliance · Supply Chain · AI Agents</div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Cognix — Think Smarter. Work Automatically.</footer>
+
+<script>
+  const views = ["home","services","pricing","about","contact"];
+  function render(){
+    let h = (location.hash || "#home").slice(1);
+    if(!views.includes(h)) h = "home";
+    views.forEach(v=>{
+      document.getElementById("view-"+v).classList.toggle("active", v===h);
+    });
+    document.querySelectorAll("#nav a").forEach(a=>{
+      a.classList.toggle("active", a.getAttribute("href") === "#"+h);
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange", render);
+  render();
+</script>
+</body>
+</html>
